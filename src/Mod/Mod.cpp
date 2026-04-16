@@ -5622,7 +5622,6 @@ void Mod::loadVanillaResources()
 
 	loadBattlescapeResources(); // TODO load this at battlescape start, unload at battlescape end?
 
-
 	//update number of shared indexes in surface sets and sound sets
 	{
 		std::string surfaceNames[] =
@@ -5869,6 +5868,7 @@ void Mod::loadBattlescapeResources()
 			{
 				//chest frame
 				Surface *surf = xcom_1->getFrame(4 * 8 + i);
+				if (!surf) continue;
 				ShaderMove<Uint8> head = ShaderMove<Uint8>(surf);
 				GraphSubset dim = head.getBaseDomain();
 				surf->lock();
@@ -5887,6 +5887,7 @@ void Mod::loadBattlescapeResources()
 			{
 				//fall frame
 				Surface *surf = xcom_1->getFrame(264 + i);
+				if (!surf) continue;
 				ShaderMove<Uint8> head = ShaderMove<Uint8>(surf);
 				GraphSubset dim = head.getBaseDomain();
 				dim.beg_y = 0;
@@ -5912,6 +5913,7 @@ void Mod::loadBattlescapeResources()
 				{
 					//chest frame without helm
 					Surface *surf = xcom_2->getFrame(262 + i);
+					if (!surf) continue;
 					surf->lock();
 					if (i < 8)
 					{
@@ -5950,6 +5952,7 @@ void Mod::loadBattlescapeResources()
 				{
 					//fall frame (first and second)
 					Surface *surf = xcom_2->getFrame(256 + i);
+					if (!surf) continue;
 					surf->lock();
 
 					ShaderMove<Uint8> head = ShaderMove<Uint8>(surf);
@@ -5978,6 +5981,7 @@ void Mod::loadBattlescapeResources()
 					for (int i = 0; i < size; ++i)
 					{
 						Surface *surf = xcom_2->getFrame(i);
+						if (!surf) continue;
 						surf->lock();
 						ShaderDraw<BodyXCOM2>(ShaderMove<Uint8>(surf));
 						surf->unlock();
