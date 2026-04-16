@@ -237,20 +237,29 @@ SDL_RWops *FileRecord::getRWopsReadAll() const
 			{
 				rv = SDL_RWFromConstMem(data, size);
 
-				//close callback
-				rv->close = [](struct SDL_RWops *context)
+				if (rv)
 				{
-					if (context)
+					//close callback
+					rv->close = [](struct SDL_RWops *context)
 					{
-						//HACK: technically speaking `hidden` is an implementation detail, but we need to use it to deallocate memory (similar to `mzops_close`)
-						if (context->hidden.mem.base)
+						if (context)
 						{
-							SDL_free(context->hidden.mem.base);
+							//HACK: technically speaking `hidden` is an implementation detail, but we need to use it to deallocate memory (similar to `mzops_close`)
+							if (context->hidden.mem.base)
+							{
+								SDL_free(context->hidden.mem.base);
+							}
+							SDL_FreeRW(context);
 						}
-						SDL_FreeRW(context);
-					}
-					return 0;
-				};
+						return 0;
+					};
+				}
+				else
+				{
+					// SDL_RWFromConstMem fails for size==0 (empty file); free the buffer
+					SDL_free(data);
+					rv = nullptr;
+				}
 			}
 			else
 			{
